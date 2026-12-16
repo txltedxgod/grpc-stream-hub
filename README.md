@@ -1,5 +1,7 @@
 # grpc-stream-hub
 
+[English](README.md) · [Українська](README.uk.md)
+
 > High-throughput **bidirectional gRPC streaming hub** with Protocol Buffers schema, metadata auth interceptors, and fanout pub/sub broadcasting in **Go**.
 
 [![Go](https://img.shields.io/badge/Go-1.22-00ADD8?style=flat-square&logo=go)](https://golang.org)
