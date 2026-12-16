@@ -2,18 +2,21 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
-High-throughput bidirectional gRPC streaming hub with Protobuf definitions and auth interceptors in Go
+Прототип pub/sub хаба кімнат і базовий каркас gRPC-сервера на **Go** (`server/hub.go`, `server/interceptor.go`, `proto/chat/chat.proto`).
 
-## Швидкий старт
+---
+
+## Поточний стан реалізації
+
+- **In-memory хаб (`server/hub.go`)**: Реалізує підписку на кімнати та розсилку повідомлень; покритий юніт-тестами (`server/hub_test.go`).
+- **gRPC і клієнт (`server/main.go`, `client/main.go`)**: Наразі перебувають у стадії каркасу — згенеровані `*.pb.go` файли та реєстрація gRPC-сервісу ще не підключені, а `client/main.go` читає stdin локально без відкриття gRPC-стріму.
+
+## Запуск і тестування
 
 ```bash
-docker build -t grpc-stream-hub .
-docker run --rm grpc-stream-hub
-```
-
-```bash
-go build ./...
-go test ./...
+go vet ./...
+go test -v -race ./...
+go build -v ./...
 ```
 
 ## Ліцензія
