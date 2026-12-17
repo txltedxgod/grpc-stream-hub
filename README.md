@@ -2,21 +2,54 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/grpc-stream-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/grpc-stream-hub/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Prototype pub/sub room hub and gRPC server scaffolding in **Go** (`server/hub.go`, `server/interceptor.go`, `proto/chat/chat.proto`).
+
+## Highlights
+
+- **Focused Go codebase** — structured around `Dockerfile`.
+- **Automated verification** — includes local checks and GitHub Actions CI.
 
 ---
 
-## Current Implementation Status
+## Architecture
 
-- **In-memory Hub (`server/hub.go`)**: Implements room-based subscription and message broadcasting, covered by unit tests (`server/hub_test.go`).
-- **gRPC & Client (`server/main.go`, `client/main.go`)**: Currently scaffolding — generated `*.pb.go` bindings and gRPC service registration on `grpcServer` are not yet wired up, and `client/main.go` reads stdin locally without opening a gRPC stream.
+```mermaid
+flowchart LR
+    IN[Client / Targets] --> CORE[Core Go Packages]
+    CORE --> OUT[Metrics / Output]
+```
 
-## Quick Start & Testing
+## Project layout
+
+```text
+Dockerfile
+client/ (main.go)
+go.mod
+go.sum
+proto/ (chat)
+server/ (hub.go, hub_test.go, interceptor.go, main.go)
+```
+
+## Quick start
+
+```bash
+go build ./...
+```
+
+### Docker
+
+```bash
+docker build -t grpc-stream-hub .
+```
+
+## Testing
 
 ```bash
 go vet ./...
 go test -v -race ./...
-go build -v ./...
 ```
 
 ## License

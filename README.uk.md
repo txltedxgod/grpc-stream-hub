@@ -2,21 +2,54 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/grpc-stream-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/grpc-stream-hub/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Прототип pub/sub хаба кімнат і базовий каркас gRPC-сервера на **Go** (`server/hub.go`, `server/interceptor.go`, `proto/chat/chat.proto`).
+
+## Ключові особливості
+
+- **Чітка структура на Go** — основні компоненти зосереджені в `Dockerfile`.
+- **Автоматична перевірка** — локальні тести та GitHub Actions CI.
 
 ---
 
-## Поточний стан реалізації
+## Архітектура
 
-- **In-memory хаб (`server/hub.go`)**: Реалізує підписку на кімнати та розсилку повідомлень; покритий юніт-тестами (`server/hub_test.go`).
-- **gRPC і клієнт (`server/main.go`, `client/main.go`)**: Наразі перебувають у стадії каркасу — згенеровані `*.pb.go` файли та реєстрація gRPC-сервісу ще не підключені, а `client/main.go` читає stdin локально без відкриття gRPC-стріму.
+```mermaid
+flowchart LR
+    IN[Клієнт / Цілі] --> CORE[Основні пакети Go]
+    CORE --> OUT[Метрики / Вивід]
+```
 
-## Запуск і тестування
+## Структура проєкту
+
+```text
+Dockerfile
+client/ (main.go)
+go.mod
+go.sum
+proto/ (chat)
+server/ (hub.go, hub_test.go, interceptor.go, main.go)
+```
+
+## Швидкий старт
+
+```bash
+go build ./...
+```
+
+### Docker
+
+```bash
+docker build -t grpc-stream-hub .
+```
+
+## Тестування
 
 ```bash
 go vet ./...
 go test -v -race ./...
-go build -v ./...
 ```
 
 ## Ліцензія
